@@ -1,212 +1,512 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Bhawesh Jha | Portfolio</title>
-  <link rel="stylesheet" href="style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhawesh Jha | Modern Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 </head>
 <body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+        <canvas id="particle-canvas"></canvas>
+    </div>
 
-  <!-- HERO SECTION -->
-  <header class="hero">
-    <div class="container">
-      <h1>Hi, I'm <span>Bhawesh Jha</span></h1>
-      <p>Software Engineer | Web Developer | Problem Solver</p>
-      <a href="#projects" class="btn">View My Work</a>
-    </div>
-  </header>
-  <!-- ABOUT ME SECTION -->
-  <section class="about" id="about">
-    <div class="container about-container">
-      <img src="2.jpg" alt="Bhawesh Jha" class="profile-pic" />
-      <div class="about-text">
-        <h2>About Me</h2>
-        <p>
-          I'm a passionate Software Engineer with a knack for building clean, user-friendly web apps.
-          From front-end interfaces to back-end logic, I enjoy turning complex problems into elegant
-          solutions. Currently looking for new opportunities to grow and make an impact.
-        </p>
-        <a href="bhawesh.pdf" class="btn" target="_blank">Download Resume</a>
-      </div>
-    </div>
-  </section>
-<!-- SKILLS SECTION -->
-<section class="skills" id="skills">
-  <div class="container">
-    <h2>Skills</h2>
-    <div class="skills-grid">
-      <div class="skill-card" data-logo="html5">HTML5</div>
-      <div class="skill-card" data-logo="css3">CSS3</div>
-      <div class="skill-card" data-logo="javascript">JavaScript</div>
-      <div class="skill-card" data-logo="react">React</div>
-      <div class="skill-card" data-logo="nodejs">Node.js</div>
-      <div class="skill-card" data-logo="mongodb">MongoDB</div>
-      <div class="skill-card" data-logo="python">Python</div>
-      <div class="skill-card" data-logo="java">Java</div>
-      <div class="skill-card" data-logo="mysql">MySql</div>
-    </div>
-  </div>
-</section>
+    <!-- Cursor Effect -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
 
-<!-- INTERNSHIP SECTION -->
-<section class="internship" id="internship">
-  <div class="internship-overlay">
-    <div class="container">
-      <h2>Internship</h2>
-      <div class="internship-content">
-        <div class="internship-badge">
-          <span class="badge-status">Currently Working</span>
-        </div>
-        <h3>Bluetooth Developer Intern</h3>
-        <p class="company-name">HARMAN International</p>
-        
-        <div class="internship-details">
-          <p class="intro-text">
-            As a Bluetooth Developer Intern, I am actively contributing to cutting-edge wireless technology development 
-            and gaining hands-on experience in embedded systems and IoT solutions.
-          </p>
-          
-          <div class="responsibilities">
-            <h4>Key Responsibilities & Achievements:</h4>
-            <ul>
-              <li><strong>Unit Testing (UT):</strong> Writing comprehensive unit tests for Bluetooth source code to ensure reliability and performance of wireless communication protocols.</li>
-              <li><strong>Hardware Integration:</strong> Working extensively with various Bluetooth hardware modules, chipsets, and development boards for testing and validation.</li>
-              <li><strong>Code Development:</strong> Contributing to the development and optimization of Bluetooth connectivity features and protocols.</li>
-              <li><strong>Debugging & Troubleshooting:</strong> Identifying and resolving issues in Bluetooth stack implementation and hardware-software integration.</li>
-              <li><strong>Technical Documentation:</strong> Creating detailed test reports, documentation, and technical specifications for Bluetooth modules.</li>
-              <li><strong>Cross-functional Collaboration:</strong> Working closely with senior engineers, hardware teams, and product developers to deliver robust solutions.</li>
+    <!-- Progress Bar -->
+    <div class="scroll-progress"></div>
+
+    <!-- Floating Action Button -->
+    <button class="fab" id="scroll-top" title="Back to Top">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" data-aos="fade-right">TheWat00cher<span>.</span></div>
+            <ul class="nav-menu" data-aos="fade-left">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
-          </div>
+            <button class="theme-toggle" id="theme-toggle">
+                <span class="sun">☀️</span>
+                <span class="moon">🌙</span>
+            </button>
+        </div>
+    </nav>
 
-          <div class="skills-gained">
-            <h4>Technologies & Skills Gained:</h4>
-            <div class="tech-tags">
-              <!-- <span class="tech-tag">Bluetooth Low Energy (BLE)</span> -->
-              <span class="tech-tag">Bluetooth Classic</span>
-              <span class="tech-tag">Java</span>
-              <span class="tech-tag">Unit Testing</span>
-              <!-- <span class="tech-tag">Embedded Systems</span>  
-              <span class="tech-tag">IoT Development</span> -->
-              <span class="tech-tag">Hardware Testing</span>
-              <span class="tech-tag">Protocol Analysis</span>
-              <span class="tech-tag">Version Control (Git)</span>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="floating-badge" data-aos="zoom-in">💻 Available for Projects</div>
+            <h1 data-aos="fade-up" data-aos-delay="100">
+                Hi, I'm <span class="gradient-text">Bhawesh Jha</span>
+            </h1>
+            <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="200">
+                Full Stack Developer | MERN Stack Enthusiast
+            </p>
+            <p class="hero-description" data-aos="fade-up" data-aos-delay="250">
+                Building modern web applications with cutting-edge technologies
+            </p>
+            <div class="hero-buttons" data-aos="fade-up" data-aos-delay="300">
+                <a href="#contact" class="modern-btn primary">
+                    <span>Get In Touch</span>
+                    <div class="btn-glow"></div>
+                </a>
+                <a href="#projects" class="modern-btn secondary">
+                    <span>View Projects</span>
+                </a>
             </div>
-          </div>
+            <div class="scroll-indicator" data-aos="fade-up" data-aos-delay="400">
+                <div class="mouse">
+                    <div class="wheel"></div>
+                </div>
+                <p>Scroll Down</p>
+            </div>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS SECTION -->
-<section class="projects" id="projects">
-  <div class="container">
-    <h2>Projects</h2>
-    <div class="projects-grid">
-
-      <!-- Project 1 -->
-      <div class="project-card">
-        <img src="p1.png" alt="Project 1">
-        <div class="project-info">
-          <h3>TravellersHub</h3>
-          <p>A full Airbnb clone with search, filters, and booking system. Built using HTML, CSS, and JavaScript.</p>
-          <!-- <a href="#" class="btn">Live Demo</a> -->
-          <a href="https://github.com/TheWat00cher/travellershub" class="btn secondary">GitHub</a>
+        <div class="hero-shape"></div>
+        <!-- 3D Floating Icons -->
+        <div class="floating-icons">
+            <div class="float-icon" style="--delay: 0s; --x: 10%; --y: 20%;">💻</div>
+            <div class="float-icon" style="--delay: 1s; --x: 80%; --y: 30%;">⚛️</div>
+            <div class="float-icon" style="--delay: 2s; --x: 15%; --y: 70%;">🚀</div>
+            <div class="float-icon" style="--delay: 1.5s; --x: 85%; --y: 60%;">⚡</div>
+            <div class="float-icon" style="--delay: 0.5s; --x: 50%; --y: 80%;">🎨</div>
         </div>
-      </div>
+    </section>
 
-      <!-- Project 2 -->
-      <div class="project-card">
-        <img src="1199.jpg" alt="Project 2">
-        <div class="project-info">
-          <h3>Wedding Planner</h3>
-          <p>A modern wedding photography booking site built with HTML, CSS, and JavaScript — clean UI, responsive design, and perfect for showcasing photographers.</p>
-          <a href="https://thewat00cher.github.io/Photographer/" class="btn">Live Demo</a>
-          <a href="https://github.com/TheWat00cher" class="btn secondary">GitHub</a>
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 data-aos="fade-up" class="section-title">
+                <span class="gradient-text">About Me</span>
+                <div class="title-underline"></div>
+            </h2>
+            <div class="about-content">
+                <div class="profile-wrapper" data-aos="zoom-in">
+                    <div class="img-container">
+                        <img src="2.jpg" alt="Bhawesh Jha">
+                        <div class="img-overlay"></div>
+                    </div>
+                    <div class="floating-stats">
+                        <div class="stat-card" data-aos="fade-right" data-aos-delay="100">
+                            <span class="stat-number" data-target="3">0</span>
+                            <span class="stat-label">Projects</span>
+                            <div class="stat-glow"></div>
+                        </div>
+                        <div class="stat-card" data-aos="fade-right" data-aos-delay="200">
+                            <span class="stat-number" data-target="10">0</span>
+                            <span class="stat-label">Skills</span>
+                            <div class="stat-glow"></div>
+                        </div>
+                        <div class="stat-card" data-aos="fade-right" data-aos-delay="300">
+                            <span class="stat-number" data-target="2">0</span>
+                            <span class="stat-label">Certificates</span>
+                            <div class="stat-glow"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-text" data-aos="fade-left">
+                    <p class="lead-text">
+                        I'm a passionate Software Engineer with a knack for building clean, user-friendly web apps. 
+                        I specialize in the MERN stack and love creating seamless user experiences.
+                    </p>
+                    <p>
+                        From front-end interfaces to back-end logic, I enjoy turning complex problems into elegant 
+                        solutions. Currently looking for new opportunities to grow and make an impact.
+                    </p>
+                    <div class="skill-badges">
+                        <span class="badge">React</span>
+                        <span class="badge">Node.js</span>
+                        <span class="badge">MongoDB</span>
+                        <span class="badge">Express</span>
+                        <span class="badge">JavaScript</span>
+                    </div>
+                    <a href="bhawesh.pdf" class="modern-btn primary" target="_blank">
+                        <span>Download Resume</span>
+                    </a>
+                </div>
+            </div>
         </div>
-      </div>
+    </section>
 
-      <!-- Project 3 -->
-      <div class="project-card">
-        <img src="Designer.png" alt="Social Media Clone">
-        <div class="project-info">
-          <h3>Social-Media-Clone</h3>
-          <p>A full-featured social media platform clone with user profiles, posts, likes, and comments. Built with modern web technologies for an interactive user experience.</p>
-          <a href="https://social-media-clone-c90ghqjip-bhawesh-jhas-projects.vercel.app/" class="btn">Live Demo</a>
-          <a href="https://github.com/TheWat00cher/Social-Media-Clone" class="btn secondary">GitHub</a>
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2 data-aos="fade-up" class="section-title">
+                <span class="gradient-text">Skills & Technologies</span>
+                <div class="title-underline"></div>
+            </h2>
+            <div class="skills-grid">
+                <div class="skill-card" data-aos="flip-left" data-aos-delay="0">
+                    <div class="skill-icon">🎨</div>
+                    <h3>HTML5</h3>
+                    <div class="skill-progress">
+                        <div class="progress-bar" data-progress="90">
+                            <span class="progress-text">90%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-card" data-aos="flip-left" data-aos-delay="50">
+                    <div class="skill-icon">💅</div>
+                    <h3>CSS3</h3>
+                    <div class="skill-progress">
+                        <div class="progress-bar" data-progress="85">
+                            <span class="progress-text">85%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-card" data-aos="flip-left" data-aos-delay="100">
+                    <div class="skill-icon">⚡</div>
+                    <h3>JavaScript</h3>
+                    <div class="skill-progress">
+                        <div class="progress-bar" data-progress="88">
+                            <span class="progress-text">88%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-card" data-aos="flip-left" data-aos-delay="150">
+                    <div class="skill-icon">⚛️</div>
+                    <h3>React</h3>
+                    <div class="skill-progress">
+                        <div class="progress-bar" data-progress="82">
+                            <span class="progress-text">82%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-card" data-aos="flip-left" data-aos-delay="200">
+                    <div class="skill-icon">🟢</div>
+                    <h3>Node.js</h3>
+                    <div class="skill-progress">
+                        <div class="progress-bar" data-progress="80">
+                            <span class="progress-text">80%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-card" data-aos="flip-left" data-aos-delay="250">
+                    <div class="skill-icon">🍃</div>
+                    <h3>MongoDB</h3>
+                    <div class="skill-progress">
+                        <div class="progress-bar" data-progress="75">
+                            <span class="progress-text">75%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-card" data-aos="flip-left" data-aos-delay="300">
+                    <div class="skill-icon">🐍</div>
+                    <h3>Python</h3>
+                    <div class="skill-progress">
+                        <div class="progress-bar" data-progress="70">
+                            <span class="progress-text">70%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-card" data-aos="flip-left" data-aos-delay="350">
+                    <div class="skill-icon">☕</div>
+                    <h3>Java</h3>
+                    <div class="skill-progress">
+                        <div class="progress-bar" data-progress="72">
+                            <span class="progress-text">72%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-card" data-aos="flip-left" data-aos-delay="400">
+                    <div class="skill-icon">🗄️</div>
+                    <h3>MySQL</h3>
+                    <div class="skill-progress">
+                        <div class="progress-bar" data-progress="68">
+                            <span class="progress-text">68%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-      </div>
+    </section>
 
-    </div>
-  </div>
-</section>
-<!-- Experience SECTION -->
-<section id="experience" class="experience-section">
-  <h2>Experience</h2>
+    <!-- Experience Section -->
+    <section id="experience" class="experience">
+        <div class="container">
+            <h2 data-aos="fade-up" class="section-title">
+                <span class="gradient-text">Experience & Education</span>
+                <div class="title-underline"></div>
+            </h2>
+            
+            <div class="timeline">
+                <!-- Internship -->
+                <div class="timeline-item" data-aos="fade-right">
+                    <div class="timeline-icon current">💼</div>
+                    <div class="timeline-content">
+                        <span class="timeline-badge current-badge">Current</span>
+                        <h3>Bluetooth Developer Intern</h3>
+                        <h4>HARMAN International</h4>
+                        <span class="timeline-date">2024 - Present</span>
+                        <p>Working on Bluetooth connectivity solutions and audio streaming technologies for automotive systems.</p>
+                        <div class="timeline-skills">
+                            <span>Bluetooth</span>
+                            <span>C/C++</span>
+                            <span>Audio Tech</span>
+                        </div>
+                    </div>
+                </div>
 
-  <div class="experience-card">
-    <h3>Web Development Certification</h3>
-    <p class="company">Apna College • Completed 2024</p>
-    <ul>
-      <li>Completed full-stack course covering HTML, CSS, JS, and backend basics.</li>
-      <li>Built multiple responsive websites and mini-projects.</li>
-      <li>Earned a certificate for course completion.</li>
-    </ul>
-    <button id="downloadCertBtn" class="download-btn">Download Certificate ⬇️</button>
-  </div>
+                <!-- MERN Training -->
+                <div class="timeline-item" data-aos="fade-left">
+                    <div class="timeline-icon">🎓</div>
+                    <div class="timeline-content">
+                        <span class="timeline-badge completed-badge">Completed 2025</span>
+                        <h3>MERN Stack Development</h3>
+                        <h4>Vector Institute</h4>
+                        <span class="timeline-date">2024 - 2025</span>
+                        <p>Comprehensive training in MongoDB, Express.js, React, and Node.js development.</p>
+                        <button class="download-cert-btn" onclick="downloadCertificate('vectorCer.pdf')">
+                            📜 View Certificate
+                        </button>
+                    </div>
+                </div>
 
-  <div class="experience-card">
-    <h3>MERN Stack Training</h3>
-    <p class="company">Vector Institute • Completed 2025</p>
-    <ul>
-      <li>Completed in-depth training on MongoDB, Express, React, and Node.js.</li>
-      <li>Worked on real-world projects and team-based tasks.</li>
-      <li>Earned a certificate for course completion.</li>
-    </ul>
-    <button id="downloadVectorCertBtn" class="download-btn">Download Certificate ⬇️</button>
-  </div>
-</section>
+                <!-- Web Dev Training -->
+                <div class="timeline-item" data-aos="fade-right">
+                    <div class="timeline-icon">📚</div>
+                    <div class="timeline-content">
+                        <span class="timeline-badge completed-badge">Completed</span>
+                        <h3>Web Development Bootcamp</h3>
+                        <h4>Apna College</h4>
+                        <span class="timeline-date">2023 - 2024</span>
+                        <p>Full-stack web development covering HTML, CSS, JavaScript, and modern frameworks.</p>
+                        <button class="download-cert-btn" onclick="downloadCertificate('webdevApnaCol.pdf')">
+                            📜 View Certificate
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<!-- CONTACT SECTION -->
-<section class="contact" id="contact">
-  <div class="container">
-    <h2>Contact Me</h2>
-    <p>If you’d like to work together, have a question, or just want to say hi — drop a message below!</p>
-    
-   <form class="contact-form" action="https://formspree.io/f/xyzjdygl" method="POST">
-      <input type="text" name="name" placeholder="Your Name" required />
-      <input type="email" name="email" placeholder="Your Email" required />
-      <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
-      <button type="submit" class="btn">Send Message</button>
-      
-      <!-- Absolute URL for thank-you redirect -->
-      <input type="hidden" name="_next" value="https://thewat00cher.github.io/PORTFOLIO/thank-you.html">
-    </form>
-    <br>
-    <div class="contact-links">
-      <div class="email-section">
-        <a href="mailto:kumarbhaweshjha169@gmail.com">kumarbhaweshjha169@gmail.com</a>
-      </div>
-      <div class="links-section">
-        <a href="https://github.com/TheWat00cher" target="_blank">GitHub</a>
-        <a href="https://www.linkedin.com/in/bhawesh-jha-826215217/" target="_blank">LinkedIn</a>
-        <a href="https://www.hackerrank.com/profile/kumarbhaweshjha1" target="_blank">HackerRank</a>
-        <!-- <a href="https://leetcode.com/" target="_blank">LeetCode</a>
-        <a href="https://codeforces.com/" target="_blank">Codeforces</a> -->
-      </div>
-    </div>
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2 data-aos="fade-up" class="section-title">
+                <span class="gradient-text">Featured Projects</span>
+                <div class="title-underline"></div>
+            </h2>
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&h=400&fit=crop" alt="TravellersHub Project">
+                        <div class="project-overlay">
+                            <span class="project-tag">MERN Stack</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>TravellersHub</h3>
+                        <p>A comprehensive travel planning platform built with the MERN stack featuring user authentication and interactive maps.</p>
+                        <div class="project-tech">
+                            <span>React</span>
+                            <span>Node.js</span>
+                            <span>MongoDB</span>
+                            <span>Express</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/TheWat00cher/TravellersHub" class="project-btn" target="_blank">
+                                <span>GitHub</span>
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
 
-  </div>
-</section>
+                <!-- Project 2 -->
+                <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800&h=400&fit=crop" alt="Wedding Planner Project">
+                        <div class="project-overlay">
+                            <span class="project-tag">Website</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Wedding Planner</h3>
+                        <p>An elegant wedding planning application to organize your special day with guest management and timeline features.</p>
+                        <div class="project-tech">
+                            <span>JavaScript</span>
+                            <span>CSS3</span>
+                            <span>HTML5</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/TheWat00cher/Wedding-Planner" class="project-btn" target="_blank">
+                                <span>GitHub</span>
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
 
-<!-- FOOTER -->
-<footer class="footer">
-  <p>&copy; 2025 Bhawesh Jha. All rights reserved.</p>
-</footer>
+                <!-- Project 3 - Featured -->
+                <div class="project-card featured" data-aos="fade-up" data-aos-delay="200">
+                    <!-- <div class="featured-badge">Mern Stack</div> -->
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=800&h=400&fit=crop" alt="Social Media Clone Project">
+                        <div class="project-overlay">
+                            <span class="project-tag">Social Platform</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Social-Media-Clone</h3>
+                        <p>A modern social media platform clone with real-time features, user interactions, and responsive design.</p>
+                        <div class="project-tech">
+                            <span>React</span>
+                            <span>Firebase</span>
+                            <span>Tailwind</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/TheWat00cher/Social-Media-Clone" class="project-btn" target="_blank">
+                                <span>GitHub</span>
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+                                </svg>
+                            </a>
+                            <a href="https://thewat00cher.github.io/Social-Media-Clone/" class="project-btn primary-btn" target="_blank">
+                                <span>Live Demo</span>
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                    <path d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5z"/>
+                                    <path d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0v-5z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<script src="script.js"></script>
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 data-aos="fade-up" class="section-title">
+                <span class="gradient-text">Get In Touch</span>
+                <div class="title-underline"></div>
+            </h2>
+            <div class="contact-wrapper">
+                <div class="contact-info" data-aos="fade-right">
+                    <h3>Let's work together!</h3>
+                    <p>I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <span class="icon">📧</span>
+                            <div>
+                                <h4>Email</h4>
+                                <a href="mailto:kumarbhaweshjha169@gmail.com">kumarbhaweshjha169@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span class="icon">💼</span>
+                            <div>
+                                <h4>GitHub</h4>
+                                <a href="https://github.com/TheWat00cher" target="_blank">@TheWat00cher</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="https://github.com/TheWat00cher" target="_blank" class="social-icon">
+                            <svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor">
+                                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <form class="contact-form" data-aos="fade-left" action="https://formspree.io/f/xyzgglrp" method="POST">
+                    <div class="form-group">
+                        <input type="text" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+                    </div>
+                    <button type="submit" class="modern-btn primary">
+                        <span>Send Message</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-wave">
+                <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                    <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
+                </svg>
+            </div>
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-section">
+                        <h3>Bhawesh Jha</h3>
+                        <p>Full Stack Developer crafting amazing digital experiences.</p>
+                        <div class="footer-socials">
+                            <a href="https://github.com/TheWat00cher" target="_blank" class="footer-social-icon">
+                                <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor">
+                                    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+                                </svg>
+                            </a>
+                            <a href="mailto:kumarbhaweshjha169@gmail.com" class="footer-social-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Quick Links</h4>
+                        <ul class="footer-links">
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#about">About</a></li>
+                            <li><a href="#projects">Projects</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Contact</h4>
+                        <p>📧 kumarbhaweshjha169@gmail.com</p>
+                        <p>📍 Available for remote work</p>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025 Bhawesh Jha. All rights reserved.</p>
+                    <p>Built with ❤️ using modern web technologies</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
